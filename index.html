@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>FOR WONBIN · สุ่มคอมเม้น</title>
+    <title>ONLYWONBIN TH · สุ่มคอมเม้น &amp; รวมโพสต์</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -383,6 +383,73 @@
         opacity: 1;
         transform: translate(-50%, 0);
       }
+      /* แท็บสลับหน้า */
+      .tabs {
+        max-width: 560px;
+        margin: 0 auto 14px;
+        display: flex;
+        gap: 4px;
+        background: #fff;
+        border-radius: 999px;
+        padding: 4px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      }
+      .tab {
+        flex: 1;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        background: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 9px 12px;
+        cursor: pointer;
+        transition: background 0.12s;
+      }
+      .tab:hover {
+        background: #eef5fd;
+      }
+      .tab[aria-selected="true"] {
+        background: var(--sel);
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      /* หน้ารวมโพสต์ */
+      #view-posts .card {
+        padding-bottom: 24px;
+      }
+      .tools{padding:12px 14px 10px;border-bottom:1px solid #ececec}
+      .search{width:100%;font:inherit;font-size:14px;padding:9px 12px;border:1px solid #dcdcdc;border-radius:8px;background:#f6f6f6;margin-bottom:10px}
+      .search:focus{outline:2px solid #2b6cb0;outline-offset:1px;background:#fff}
+      .chips{display:flex;flex-wrap:wrap;gap:6px}
+      .chip{font:inherit;font-size:13px;color:var(--ink);background:#f1f1f1;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
+      .chip:hover{background:#e6e6e6}
+      .chip[aria-pressed="true"]{background:var(--sel)}
+      .item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #efefef}
+      .item:last-child{border-bottom:0}
+      .pf{flex:none;min-width:38px;height:38px;padding:0 8px;border-radius:9px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+      .th{flex:none;width:46px;height:46px;border-radius:8px;object-fit:cover;background:#ddd}
+      .link{flex:1;min-width:0;color:inherit;text-decoration:none}
+      .link b{font-weight:600;font-size:15px;line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+      .link small{display:block;margin-top:2px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .cp{flex:none;font:inherit;font-size:12px;color:var(--ink);background:#f1f1f1;border:0;border-radius:7px;padding:7px 10px;cursor:pointer;text-decoration:none;white-space:nowrap}
+      .cp:hover{background:var(--sel)}
+      .empty{padding:34px 14px;text-align:center;color:var(--mute);font-size:14px}
+      .more{display:block;width:100%;font:inherit;font-size:14px;padding:13px;border:0;border-top:1px solid #ececec;background:#fafafa;cursor:pointer}
+      .more:hover{background:#eef5fd}
+      .tab:focus-visible,
+      .chip:focus-visible,
+      .cp:focus-visible,
+      .more:focus-visible {
+        outline: 2px solid #2b6cb0;
+        outline-offset: 2px;
+      }
+      @media (max-width: 480px) {
+        .th{width:40px;height:40px}
+      }
       @media (prefers-reduced-motion: reduce) {
         * {
           transition: none !important;
@@ -411,6 +478,12 @@
       </symbol>
     </svg>
 
+    <nav class="tabs" role="tablist" aria-label="เลือกหน้า">
+      <button class="tab" role="tab" id="tab-comment" aria-controls="view-comment" data-view="comment">สุ่มคอมเม้น</button>
+      <button class="tab" role="tab" id="tab-posts" aria-controls="view-posts" data-view="posts">รวมโพสต์</button>
+    </nav>
+
+    <div id="view-comment" role="tabpanel" aria-labelledby="tab-comment">
     <main class="card">
       <div class="deco" aria-hidden="true">
         <svg class="ico" viewBox="0 0 120 92"><use href="#folder" /></svg>
@@ -470,6 +543,29 @@
       <div class="front">ONLYWONBIN · THAILAND</div>
     </main>
     <p class="status" id="status"></p>
+    </div>
+
+    <div id="view-posts" role="tabpanel" aria-labelledby="tab-posts" hidden>
+    <main class="card">
+      <div class="deco" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 120 92"><use href="#folder" /></svg>
+      </div>
+      <h1><b>Wonbin</b><span>Event Posts</span></h1>
+      <section class="win">
+        <div class="bar">
+          <span class="dots"><i></i><i></i><i></i></span><span id="pcount">รวมโพสต์</span>
+        </div>
+        <div class="tools">
+          <input class="search" id="pq" type="search" placeholder="ค้นหาโพสต์…" aria-label="ค้นหาโพสต์" />
+          <div class="chips" id="pchips" role="group" aria-label="แพลตฟอร์ม"></div>
+        </div>
+        <div id="plist"><p class="empty">กำลังโหลดโพสต์…</p></div>
+        <button class="more" id="pmore" hidden>แสดงเพิ่ม</button>
+      </section>
+    </main>
+    <p class="status" id="pstatus"></p>
+    </div>
+
     <div class="toast" id="toast" role="status">ก็อปแล้ว</div>
 
     <script>
@@ -651,6 +747,164 @@
         renderMenu();
         pick();
       });
+
+      /* ===== หน้ารวมโพสต์ (เดิมคือ ONLYWONBINTH-LINK) ===== */
+      const Posts = (() => {
+        const CSV_URL =
+          "https://docs.google.com/spreadsheets/d/e/2PACX-1vTUxY-d9my4_iZQWxNID0t-CmY0mIW37oDdEBVB-Vso8GglHUwgkosC2m0Io0vlhx0B1vTwSLB9iTC6/pub?output=csv";
+        const PAGE_SIZE = 20;
+        const ALL = "ทั้งหมด";
+        let items = [], plat = ALL, term = "", shown = PAGE_SIZE, started = false;
+
+        const TIPS = `
+  <strong>ข้อแนะนำในการ Comment</strong><br>
+  สามารถ Comment ได้ทั้งภาษาไทยและภาษาอังกฤษ
+  โดยเน้นสร้าง <strong>Conversation ที่เกี่ยวข้องจริง</strong>
+  และพูดถึง <strong>Wonbin + CHANEL / Fashion Week</strong><br><br>
+  <strong>EX.</strong><br>
+  • Wonbin กับ CHANEL เข้ากันมาก ลุคนี้ดีสุด ๆ<br>
+  • วอนบินลุคนี้ที่ Paris Fashion Week หล่อมาก<br>
+  • Wonbin looks effortlessly chic on his way to Paris.<br>
+  • CHANEL and Wonbin look perfect together!`;
+
+        function hostOf(u) {
+          try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
+        }
+        function guess(u) {
+          const h = hostOf(u);
+          if (/(^|\.)(x|twitter)\.com$/.test(h)) return "X";
+          if (h.includes("instagram")) return "Instagram";
+          if (h.includes("tiktok")) return "TikTok";
+          if (h.includes("youtu")) return "YouTube";
+          if (h.includes("threads")) return "Threads";
+          if (h.includes("facebook") || h === "fb.com" || h === "fb.watch") return "Facebook";
+          if (h.includes("weibo")) return "Weibo";
+          return "อื่น ๆ";
+        }
+        function short(p) {
+          return ({ Instagram: "IG", YouTube: "YT", Facebook: "FB", Threads: "TH", TikTok: "TT", Weibo: "WB" })[p] || p.slice(0, 3);
+        }
+        function norm(rows) {
+          return rows
+            .map((r) => {
+              const link = (r[1] || "").trim();
+              const d = (r[3] || "").trim(), t = Date.parse(d);
+              return { plat: (r[0] || "").trim() || guess(link), link, cap: (r[2] || "").trim(), date: d, ts: isNaN(t) ? null : t, img: (r[4] || "").trim() };
+            })
+            .filter((x) => /^https?:\/\//i.test(x.link));
+        }
+
+        async function loadPosts() {
+          try {
+            const res = await fetch(CSV_URL);
+            if (!res.ok) throw new Error(res.status);
+            items = norm(parseCSV(await res.text()).slice(1));
+            if (!items.length) throw new Error("empty");
+          } catch (e) {
+            items = [];
+            $("pstatus").innerHTML = TIPS;
+          }
+          if (items.some((x) => x.ts !== null))
+            items = items
+              .map((x, i) => ({ ...x, i }))
+              .sort((a, b) => (b.ts ?? -Infinity) - (a.ts ?? -Infinity) || a.i - b.i);
+        }
+
+        function renderChips() {
+          const counts = {};
+          items.forEach((x) => (counts[x.plat] = (counts[x.plat] || 0) + 1));
+          const box = $("pchips");
+          box.innerHTML = "";
+          [[ALL, items.length], ...Object.entries(counts)].forEach(([p, n]) => {
+            const b = document.createElement("button");
+            b.className = "chip";
+            b.textContent = p + " (" + n + ")";
+            b.setAttribute("aria-pressed", p === plat);
+            b.onclick = () => { plat = p; shown = PAGE_SIZE; renderChips(); renderList(); };
+            box.appendChild(b);
+          });
+        }
+
+        function fmtDate(x) {
+          return x.ts === null ? x.date : new Date(x.ts).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit" });
+        }
+
+        function renderList() {
+          const t = term.toLowerCase();
+          const rows = items.filter((x) => (plat === ALL || x.plat === plat) && (!t || (x.cap + " " + x.link).toLowerCase().includes(t)));
+          $("pcount").textContent = "รวมโพสต์ · " + rows.length + " รายการ";
+          const list = $("plist");
+          list.innerHTML = "";
+          if (!rows.length) {
+            list.innerHTML = '<p class="empty">ไม่พบโพสต์ที่ตรงกับที่ค้นหา</p>';
+            $("pmore").hidden = true;
+            return;
+          }
+          rows.slice(0, shown).forEach((x) => {
+            const it = document.createElement("div");
+            it.className = "item";
+            if (x.img) {
+              const im = document.createElement("img");
+              im.className = "th"; im.src = x.img; im.alt = ""; im.loading = "lazy";
+              im.onerror = () => im.remove();
+              it.appendChild(im);
+            } else {
+              const pf = document.createElement("span");
+              pf.className = "pf"; pf.textContent = short(x.plat);
+              it.appendChild(pf);
+            }
+            const a = document.createElement("a");
+            a.className = "link";
+            const b = document.createElement("b");
+            b.textContent = x.cap || x.link;
+            const s = document.createElement("small");
+            s.textContent = [x.plat, fmtDate(x), hostOf(x.link)].filter(Boolean).join(" · ");
+            a.append(b, s);
+            it.appendChild(a);
+            const c = document.createElement("a");
+            c.className = "cp"; c.textContent = "OPEN LINK";
+            c.href = x.link; c.target = "_blank"; c.rel = "noopener";
+            it.appendChild(c);
+            list.appendChild(it);
+          });
+          $("pmore").hidden = rows.length <= shown;
+        }
+
+        $("pq").oninput = (e) => { term = e.target.value.trim(); shown = PAGE_SIZE; renderList(); };
+        $("pmore").onclick = () => { shown += PAGE_SIZE; renderList(); };
+
+        return {
+          init() {
+            if (started) return;
+            started = true;
+            loadPosts().then(() => { renderChips(); renderList(); });
+          },
+        };
+      })();
+
+      /* ===== สลับแท็บ (ลิงก์ตรงไปหน้ารวมโพสต์ได้ด้วย #posts) ===== */
+      const TITLES = {
+        comment: "FOR WONBIN · สุ่มคอมเม้น",
+        posts: "WONBIN EVENT LINK · รวมโพสต์",
+      };
+      function showView(v) {
+        document.querySelectorAll(".tab").forEach((t) => {
+          const on = t.dataset.view === v;
+          t.setAttribute("aria-selected", on);
+          $("view-" + t.dataset.view).hidden = !on;
+        });
+        document.title = TITLES[v];
+        if (v === "posts") Posts.init();
+      }
+      document.querySelectorAll(".tab").forEach((t) => {
+        t.onclick = () => {
+          const v = t.dataset.view;
+          history.replaceState(null, "", v === "posts" ? "#posts" : location.pathname + location.search);
+          showView(v);
+        };
+      });
+      window.addEventListener("hashchange", () => showView(location.hash === "#posts" ? "posts" : "comment"));
+      showView(location.hash === "#posts" ? "posts" : "comment");
     </script>
   </body>
 </html>
